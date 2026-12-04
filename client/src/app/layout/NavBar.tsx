@@ -53,11 +53,11 @@ export default function NavBar() {
             ))}
             </List>
             <Box display='flex' alignItems='center'>
-                <IconButton size="large" sx={{color: 'inherit'}}>
-                <Badge badgeContent='4' color="secondary">
-                    <ShoppingCart />                   
-                </Badge>
-            </IconButton>
+                <IconButton component={NavLink} to='/basket' size="large" sx={{color: 'inherit'}}>
+                    <Badge badgeContent='4' color="secondary">
+                        <ShoppingCart />                   
+                    </Badge>
+                </IconButton>
             </Box>
             
             <List sx={{display: 'flex'}}>

@@ -1,5 +1,5 @@
 //called from errorApi.ts
-//Performs and handle requests
+//Performs and handle shared requests
 import { type BaseQueryApi, type FetchArgs, fetchBaseQuery } from "@reduxjs/toolkit/query";
 import { startLoading, stopLoading } from "../layout/uiSlice";
 import { toast } from "react-toastify";

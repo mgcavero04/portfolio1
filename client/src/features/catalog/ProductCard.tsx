@@ -1,13 +1,16 @@
 import { Button, Card, CardActions, CardContent, CardMedia, Typography } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
 import type { Product } from "../../app/models/product";
+import { useAddItemToBasketMutation } from "../basket/basketApi";
+
 
 
 type Props = {
-  product: Product;
-};
+    product: Product
+}
 export default function ProductCard({ product }: Props) {
-  return (
+    const [AddItemToBasket, { isLoading }] = useAddItemToBasketMutation();
+    return (
    <Card elevation={3} sx={{ 
     width: 280, 
     margin: 2,
@@ -30,7 +33,11 @@ export default function ProductCard({ product }: Props) {
         </CardContent>
         <CardActions
         sx={{justifyContent: 'space-between'}}>
-            <Button>Add to Cart</Button>
+            <Button 
+                   
+                    onClick={() => AddItemToBasket({ productId: product.id, quantity: 1 })}
+                    disabled={isLoading}
+                >Add to cart</Button>
             <Button component={RouterLink} to={`/catalog/${product.id}`}>View</Button>
 
         </CardActions>

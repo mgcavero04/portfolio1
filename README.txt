@@ -2,10 +2,25 @@ Front end: https://localhost:3000/
 Back end: http://localhost:5263/api/products
 Training code:https://github.com/TryCatchLearn/Restore-v2/tree/main
 
+Local:
+-----
 Run front end(react):npm run dev
 Run back end(.net): dotnet run
 
-rfc<enter> --> React Functional Component boilerplate.
+To create react component boilerplate: rfc<enter> --> React Functional Component boilerplate.
+
+Render deployment(new database):
+-------------------------------
+-Update upsettings.Development.json with database information
+-Update Docker-compose.yml with database information
+-dotnet build, dotnet run
+-Update and verify in DBeaver local database information and connection
+-Git commit to repo
+-In Render: go to api service and updte the environment with database information.
+
+
+
+
 
 Section 6: Vite creates the website files, Docker packages those files with the API, and Render builds and runs that package.
 ----------

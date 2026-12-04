@@ -31,7 +31,7 @@ export default function HomePage() {
           borderRadius={4}
         >
           <Typography
-            variant="h1"
+            variant="h2"
             color="#1976d2"
             fontWeight='bold'
             textAlign='center'

@@ -25,10 +25,10 @@ builder.Services.AddControllers();
         }
     );
 );*/
-builder.Services.AddDbContext<StoreContext>(opt => 
+builder.Services.AddDbContext<StoreContext>(opt => //Dependency Injection for StoreContext: 1.Register the StoreContext with the DI container, 
 {
-    opt.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"));
-});
+    opt.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"));//2. Configure it to use PostgreSQL with the connection string from configuration
+});//3.Injection: BasketController.cs receives StoreContext context in its constructor (using C# primary-constructor syntax). ASP.NET Core supplies that instance when it creates the controller.
 
 
 builder.Services.AddCors();
@@ -50,6 +50,8 @@ app.UseCors(opt =>
    
 
 });
+
+app.UseCookiePolicy(); 
 app.MapControllers();
 app.MapFallbackToController("Index", "Fallback");
 
