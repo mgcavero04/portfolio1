@@ -2,9 +2,9 @@ services:
   postgres:
     image: postgres:17
     environment:
-      POSTGRES_DB: portfolio_db_v3
-      POSTGRES_USER: mgcavero04
-      POSTGRES_PASSWORD: x8fkCaYSqgzmscBUwbJqmmFxNDpFYdw6
+      POSTGRES_DB: portfolio_db_v4
+      POSTGRES_USER: portfolio_db_v4_user
+      POSTGRES_PASSWORD: wIzm2JXYQP8zGzpigj8kRbSHnEOTJQxu
     ports:
       - "5432:5432"
     volumes:
