@@ -17,9 +17,12 @@ export const basketApi = createApi({
                 method: "POST",
             }),
             onQueryStarted: async (_, { dispatch, queryFulfilled }) => {
+                const isNewBasket = false;
                 try {
                     await queryFulfilled;
-                    dispatch(basketApi.util.invalidateTags(["Basket"]));    
+                    if (isNewBasket) 
+                        dispatch(basketApi.util.invalidateTags(["Basket"]));
+                    
                 } catch (error) {
                     console.log(error);
                 }
