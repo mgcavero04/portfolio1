@@ -1,7 +1,7 @@
 import { Box, Checkbox, FormControl, FormControlLabel, FormGroup, Paper, Radio, TextField } from "@mui/material";
 import { useFetchFiltersQuery } from "./catalogApi";
-import { Form } from "react-router-dom";
-import type { InsertEmoticon } from "@mui/icons-material";
+
+
 
 const sortOptions = [
     { value: 'name', label: 'Alphabetical' },
