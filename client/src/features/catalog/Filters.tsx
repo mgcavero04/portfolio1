@@ -1,9 +1,64 @@
-import { useFetchFiltersQuery } from './catalogApi';
+import { Box, Checkbox, FormControl, FormControlLabel, FormGroup, Paper, Radio, TextField } from "@mui/material";
+import { useFetchFiltersQuery } from "./catalogApi";
+import { Form } from "react-router-dom";
+import type { InsertEmoticon } from "@mui/icons-material";
 
-export default function Filters() {//component mounts
-  const {data} = useFetchFiltersQuery();//hook from RTK query to fetch filters from the API
-  console.log(data);
-  return (
-    <div>Filters go here...</div>
-  )
+const sortOptions = [
+    { value: 'name', label: 'Alphabetical' },
+    { value: 'priceDesc', label: 'Price: High to low' },
+    { value: 'price', label: 'Price: Low to high' },
+]
+
+export default function Filters() {
+
+    const { data } = useFetchFiltersQuery();
+
+    return (
+        <Box display='flex' flexDirection='column' gap={3}>
+            <Paper>
+               <TextField
+                    label='Search Products'
+                    variant="outlined"
+                    fullWidth
+                />
+            </Paper>
+            <Paper sx={{ p: 3 }}>
+                <FormControl>
+                    {sortOptions.map(({ value, label }) => (
+                        <FormControlLabel
+                            key={value}
+                            control={<Radio sx={{ py: 0.7 }} />}
+                            label={label}
+                            value={value}   
+                        />
+                    ))}
+                </FormControl>  
+                  
+            </Paper>
+            <Paper sx={{ p: 3 }}>
+                <FormGroup>
+                    {data && data.brands.map(item => (
+                        <FormControlLabel
+                            key={item}
+                            control={<Checkbox color='secondary' sx={{ py: 0.7, fontSize: 40 }} />}
+                            label={item}
+                        />
+                    ))}
+                </FormGroup>
+                </Paper>
+            <Paper sx={{ p: 3 }}>
+                <FormGroup>
+                    {data && data.types.map(item => (
+                        <FormControlLabel
+                            key={item}
+                            control={<Checkbox color='secondary' sx={{ py: 0.7, fontSize: 40 }} />}
+                            label={item}
+                        />
+                    ))}
+                </FormGroup>
+                </Paper>
+            </Box>
+          
+       
+    )
 }
